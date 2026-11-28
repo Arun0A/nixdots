@@ -306,6 +306,7 @@ in
 	mumble
 	pidgin
     sioyek
+	mcomix
     qrcp
     yazi
     qimgv
