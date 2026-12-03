@@ -325,6 +325,7 @@ in
 	  iosevka
 	  nerd-fonts.iosevka
 	  nerd-fonts.iosevka-term
+	  spleen
     ];
   };
 
