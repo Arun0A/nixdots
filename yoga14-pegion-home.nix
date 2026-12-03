@@ -292,7 +292,6 @@ in
 	thunar-volman
     google-chrome
     brave
-	vivaldi
     zoom-us
     ffmpeg
     qtox
