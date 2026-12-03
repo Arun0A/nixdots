@@ -2,8 +2,6 @@
 let
   pkgsUnstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 
-  pkgsOpenCode = inputs.nixpkgs-opencode.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-
   myaliases = {
     ll = "ls -latr";
     l = "ls -lhtr";
@@ -353,7 +351,7 @@ in
 	#   removeWarningPopup = true;
 	# })
   ]) ++ [
-    pkgsOpenCode.opencode
+
 ];
 
   fonts.fontconfig.enable = true;

@@ -415,15 +415,6 @@ in
 	libsecret
 	gnome-network-displays
 	xdg-utils
-
-	(writeShellScriptBin "ollama" ''
-      export LD_LIBRARY_PATH="/nix/store/dqj57l1prad38vjrad4bs9d977i4q5zm-gcc-15.3.0-lib/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-      exec /opt/ollama/bin/ollama "$@"
-    '')
-
-    (writeShellScriptBin "lms" ''
-      exec /home/pegion/.lmstudio/bin/lms "$@"
-    '')
   ];
 
   environment.variables.EDITOR = "vim";
@@ -586,35 +577,35 @@ in
   #   };
   # };
 
-  systemd.services.ollama = {
-    description = "Ollama Local LLM Service";
-  
-    after = [ "network-online.target" ];
-    wants = [ "network-online.target" ];
-  
-    serviceConfig = {
-      Type = "simple";
-      User = "ollama";
-      Group = "ollama";
-      SupplementaryGroups = [ "render" ];
-  
-      Environment = [
-        "HOME=/var/lib/ollama-data"
-        "OLLAMA_HOST=127.0.0.1:11434"
-        "OLLAMA_MODELS=/var/lib/ollama-data/models"
-        "OLLAMA_IGPU_ENABLE=1"
-        "GODEBUG=http2client=0"
-        "LD_LIBRARY_PATH=/nix/store/dqj57l1prad38vjrad4bs9d977i4q5zm-gcc-15.3.0-lib/lib"
-      ];
-  
-      ExecStart = "/opt/ollama/bin/ollama serve";
-  
-      Restart = "always";
-      RestartSec = 3;
-      KillSignal = "SIGTERM";
-      TimeoutStopSec = 30;
-    };
-  };
+  # systemd.services.ollama = {
+  #   description = "Ollama Local LLM Service";
+  # 
+  #   after = [ "network-online.target" ];
+  #   wants = [ "network-online.target" ];
+  # 
+  #   serviceConfig = {
+  #     Type = "simple";
+  #     User = "ollama";
+  #     Group = "ollama";
+  #     SupplementaryGroups = [ "render" ];
+  # 
+  #     Environment = [
+  #       "HOME=/var/lib/ollama-data"
+  #       "OLLAMA_HOST=127.0.0.1:11434"
+  #       "OLLAMA_MODELS=/var/lib/ollama-data/models"
+  #       "OLLAMA_IGPU_ENABLE=1"
+  #       "GODEBUG=http2client=0"
+  #       "LD_LIBRARY_PATH=/nix/store/dqj57l1prad38vjrad4bs9d977i4q5zm-gcc-15.3.0-lib/lib"
+  #     ];
+  # 
+  #     ExecStart = "/opt/ollama/bin/ollama serve";
+  # 
+  #     Restart = "always";
+  #     RestartSec = 3;
+  #     KillSignal = "SIGTERM";
+  #     TimeoutStopSec = 30;
+  #   };
+  # };
 
   ################
   # Flatpak 
