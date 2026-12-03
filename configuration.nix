@@ -1,7 +1,10 @@
 { config, pkgs, inputs, lib, nixpkgs-unstable, ... }:
 
 let
-  pkgsUnstable = nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+  pkgsUnstable = import nixpkgs-unstable {
+    system = pkgs.stdenv.hostPlatform.system;
+    config.allowUnfree = true;
+  };
 in
 {
   imports = [
@@ -108,6 +111,7 @@ in
   networking.networkmanager.wifi.powersave = false;
 
   services.cloudflare-warp.enable = true;
+  services.cloudflare-warp.package = pkgsUnstable.cloudflare-warp;
   services.resolved.enable = true;
   networking.nameservers = [ "100.100.100.100" "1.1.1.1" "1.0.0.1" ];
   networking.search = [ "feist-arctic.ts.net" ];
@@ -385,7 +389,7 @@ in
     obs-studio
     droidcam
 
-    cloudflare-warp
+    pkgsUnstable.cloudflare-warp
 	wireguard-tools
     evtest
 	keyd
