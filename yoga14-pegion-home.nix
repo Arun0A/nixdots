@@ -290,7 +290,6 @@ in
 	thunar
 	thunar-archive-plugin
 	thunar-volman
-    vivaldi
     google-chrome
     brave
     zoom-us
