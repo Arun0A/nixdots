@@ -130,6 +130,7 @@ static const Key keys[] = {
     { 0,            XF86XK_AudioRaiseVolume,   spawn,   SHCMD("pamixer -i 5 --allow-boost; ~/.nixdots/dwm/vol_update.sh") },
     /* { 0,             XF86XK_AudioRaiseVolume,   spawn,   SHCMD("pamixer -i 5 --allow-boost; pkill -RTMIN+1 dwmblocks") }, */
     { 0,            XF86XK_AudioMute,    spawn,     SHCMD("pamixer --toggle-mute; ~/.nixdots/dwm/vol_update.sh" ) },
+    { ShiftMask, 	XF86XK_AudioMute,    spawn,     SHCMD("pavucontrol -t 3 >/dev/null 2>&1 &" ) },
     /* { 0,             XF86XK_AudioMute,    spawn,     SHCMD("pamixer --toggle-mute; pkill -RTMIN+1 dwmblocks" ) }, */
     { 0,            XF86XK_AudioMicMute,     spawn,     SHCMD("pactl set-source-mute @DEFAULT_SOURCE@ toggle; ~/.nixdots/dwm/vol_update.sh" ) },
     /* Lenovo ThinkBook extra buttons, remapped via udev hwdb to F13/F14/F15. */
