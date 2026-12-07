@@ -152,6 +152,11 @@ in
   systemd.network.wait-online.enable = false;
   boot.initrd.systemd.network.wait-online.enable = false;
 
+  systemd.tmpfiles.rules = [
+	  "d /usr/sbin 0755 root root -"
+	  "L+ /usr/sbin/nft - - - - ${pkgs.nftables}/bin/nft"
+  ];
+
   ################
   # Keyring
   ################
