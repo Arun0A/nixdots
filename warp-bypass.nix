@@ -6,6 +6,13 @@
 
 {
   systemd.services.cloudflare-warp.wantedBy = lib.mkForce [ ];
+  systemd.services.cloudflare-warp.path = with pkgs; [
+    nftables
+    iproute2
+    iptables
+    procps
+    coreutils
+  ];
 
   environment.systemPackages = [
     pkgs.amneziawg-tools
